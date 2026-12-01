@@ -1,0 +1,3 @@
+package ir.ef3.flokidns;
+import android.net.VpnService;import android.os.ParcelFileDescriptor;import android.content.Intent;
+public class TestVpnService extends VpnService{private ParcelFileDescriptor tunnel;@Override public int onStartCommand(Intent intent,int flags,int id){try{if(tunnel==null){Builder b=new Builder();b.setSession("FLOKI DNS test tunnel");b.addAddress("10.77.0.1",32);/* no traffic routes: test-only VPN */tunnel=b.establish();}}catch(Exception ignored){}return START_NOT_STICKY;}@Override public void onDestroy(){try{if(tunnel!=null)tunnel.close();}catch(Exception ignored){}tunnel=null;super.onDestroy();}}
