@@ -41,8 +41,7 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public boolean requestVpn() {
-            final boolean[] alreadyAuthorized = {false};
+        public void requestVpn() {
             runOnUiThread(() -> {
                 Intent consent = VpnService.prepare(MainActivity.this);
                 if (consent != null) {
@@ -53,11 +52,9 @@ public class MainActivity extends Activity {
                     }
                 } else {
                     startTestVpn();
-                    alreadyAuthorized[0] = true;
+                    if (web != null) web.post(() -> web.evaluateJavascript("window.startMonitorFromNative&&window.startMonitorFromNative()", null));
                 }
             });
-            // The consent screen is asynchronous; JS starts monitoring only if already authorized.
-            return alreadyAuthorized[0];
         }
 
         @JavascriptInterface
